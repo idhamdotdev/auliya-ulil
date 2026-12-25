@@ -1,0 +1,145 @@
+/* ------------------------------------------------------------------
+   Auliya Ulil - motion layer
+   Micro-interactions adapted from the "Part 2" reference reel:
+   01 bloom from origin · 02 connected progress · 03 skeleton to content
+   05 elastic overscroll · 07 hold to confirm · 08 selection toolbar
+   09 particle burst. Palette, type and layout untouched.
+   idham.dev, December 2026.
+------------------------------------------------------------------- */
+
+/* ---------- 03 · skeleton to content ---------- */
+.m-skel{position:relative;overflow:hidden;background-color:var(--wash)}
+.m-skel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(16,22,19,0) 20%,rgba(16,22,19,.05) 48%,rgba(16,22,19,0) 78%);transform:translateX(-110%);animation:m-sheen 1.4s var(--ease) infinite}
+@keyframes m-sheen{to{transform:translateX(110%)}}
+img.m-fade{opacity:0;transform:scale(1.014);filter:blur(7px);transition:opacity .6s var(--ease),transform .9s var(--ease),filter .55s var(--ease)}
+img.m-fade.m-in{opacity:1;transform:none;filter:blur(0)}
+
+/* ---------- 02 · connected progress on the reservation steps ---------- */
+.m-steps .step-list li{position:relative}
+.m-steps .step-btn .n{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:10px;letter-spacing:.02em;transition:background .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
+.m-steps .step-btn[aria-selected=true] .n{background:var(--forest);border-color:var(--forest);color:var(--paper);transform:scale(1.04)}
+.m-steps li.m-done .step-btn .n{background:rgba(18,56,42,.1);border-color:rgba(18,56,42,.42);color:var(--forest)}
+.m-steps .step-list li::before,
+.m-steps .step-list li::after{content:"";position:absolute;left:10.5px;width:1px;pointer-events:none}
+.m-steps .step-list li::before{top:27px;bottom:-27px;background:var(--line)}
+.m-steps .step-list li::after{top:27px;height:0;background:var(--forest);transition:height .46s var(--ease)}
+.m-steps .step-list li.m-done::after{height:100%}
+.m-steps .step-list li:last-child::before,
+.m-steps .step-list li:last-child::after{display:none}
+/* the number column needs room for the node */
+.m-steps .step-btn{grid-template-columns:22px 1fr auto;column-gap:14px;align-items:center}
+.m-steps .step-btn .t{padding-top:2px}
+.m-steps .step-body p{padding-left:36px}
+
+/* ---------- 01 · panel bloom from the selected step ---------- */
+.m-steps .step-panel{--bx:50%;--by:0%}
+.m-bloom{animation:m-bloom .58s var(--ease) both}
+@keyframes m-bloom{
+  from{clip-path:circle(0px at var(--bx) var(--by));opacity:.35}
+  60%{opacity:1}
+  to{clip-path:circle(var(--br,150%) at var(--bx) var(--by));opacity:1}
+}
+
+/* ---------- 05 · elastic overscroll on the materials strip ---------- */
+.strip.m-elastic{transform:translate3d(var(--m-drag,0px),0,0);touch-action:pan-y;cursor:grab;will-change:transform}
+.strip.m-elastic.m-dragging{cursor:grabbing;transition:none}
+.strip.m-elastic.m-release{transition:transform .68s cubic-bezier(.16,1.18,.32,1)}
+
+/* ---------- 07 · hold to confirm ---------- */
+[data-hold]{position:relative;isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow:visible}
+[data-hold] .m-hold-fill{position:absolute;inset:0;border-radius:inherit;background:rgba(243,240,230,.26);transform:scaleX(var(--m-p,0));transform-origin:left center;z-index:0;pointer-events:none;transition:transform .07s linear}
+[data-hold] > span:not(.m-hold-fill):not(.m-hold-hint){position:relative;z-index:1}
+[data-hold].m-holding .m-hold-fill{transition:transform .07s linear}
+[data-hold].m-cancel .m-hold-fill{transition:transform .3s var(--ease)}
+[data-hold].m-done .m-hold-fill{transition:transform .18s var(--ease)}
+[data-hold].m-holding{box-shadow:0 0 0 1px rgba(18,56,42,.28),0 10px 26px rgba(18,56,42,.16)}
+[data-hold].m-done{background:var(--forest-deep);border-color:var(--forest-deep)}
+[data-hold] .m-hold-label{position:relative}
+.m-hold-hint{position:absolute;left:50%;top:calc(100% + 9px);transform:translate(-50%,-3px);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;opacity:0;transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
+[data-hold].m-hint .m-hold-hint{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 09 · particle burst ---------- */
+.m-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.m-burst i{position:absolute;left:0;top:0;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--forest);opacity:0;animation:m-pop .36s var(--ease) forwards}
+.m-burst i:nth-child(3n){background:var(--ink-3);width:3px;height:3px}
+@keyframes m-pop{
+  0%{opacity:0;transform:translate(0,0) scale(.4)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}
+}
+
+/* ---------- 08 · selection-aware toolbar ---------- */
+.m-selbar{position:fixed;z-index:120;display:flex;align-items:center;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 28px rgba(16,22,19,.12);opacity:0;transform:translate(-50%,calc(-100% - 4px)) scale(.96);pointer-events:none;transition:opacity .16s var(--ease),transform .16s var(--ease)}
+.m-selbar.m-on{opacity:1;transform:translate(-50%,calc(-100% - 8px)) scale(1);pointer-events:auto}
+.m-selbar.m-below{transform:translate(-50%,4px) scale(.96)}
+.m-selbar.m-below.m-on{transform:translate(-50%,8px) scale(1)}
+.m-selbar button{appearance:none;border:0;background:none;font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .16s var(--ease),color .16s var(--ease)}
+.m-selbar button:hover{background:var(--wash);color:var(--ink)}
+.m-selbar button:active{background:var(--forest);color:var(--paper)}
+.m-selbar .m-sep{width:1px;height:14px;background:var(--line);margin:0 2px}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .m-skel::after{animation:none;display:none}
+  img.m-fade{opacity:1;transform:none;filter:none;transition:none}
+  .m-bloom{animation:none}
+  .m-steps .step-list li::after{transition:none}
+  .strip.m-elastic.m-release{transition:none}
+  [data-hold] .m-hold-fill{transition:none}
+  .m-burst{display:none}
+}
+
+/* ---------- 12 · page to page transition ---------- */
+@view-transition{navigation:auto}
+.mast{view-transition-name:auliya-head}
+::view-transition-old(auliya-head),
+::view-transition-new(auliya-head){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){animation:auliya-page-out .16s var(--ease) both}
+::view-transition-new(root){animation:auliya-page-in .32s var(--ease) both}
+@keyframes auliya-page-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes auliya-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+/* ============ round 2 · entry system, disclosure, morph ============ */
+:root{--m-ease-out:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+
+.m-rise{opacity:0;transform:translate3d(0,20px,0);transition:opacity .72s var(--m-ease-out),transform .95s var(--m-ease-out);transition-delay:var(--m-d,0ms)}
+
+/* the footer wordmark rises out of its clipped box instead of fading like text */
+.fmark.m-rise{opacity:1;transform:none}
+.fmark.m-rise span{transform:translateY(46%);transition:transform 1.05s var(--m-ease-out)}
+.fmark.m-rise-in span{transform:translateY(10%)}
+.m-rise.m-rise-in{opacity:1;transform:none}
+
+/* disclosure motion */
+.faq details[open] .ans{animation:m-faq .44s var(--m-ease-out) both}
+@keyframes m-faq{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.menu[open] .drop{animation:m-drop .24s var(--m-ease-out) both}
+@keyframes m-drop{from{opacity:0;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:none}}
+
+/* reservation panel content, staggered per change */
+.step-panel.is-active .art{animation:m-step .58s var(--m-ease-out) both}
+.step-panel.is-active h3{animation:m-step .5s var(--m-ease-out) .05s both}
+.step-panel.is-active p{animation:m-step .5s var(--m-ease-out) .1s both}
+.step-panel.is-active .cta{animation:m-step .5s var(--m-ease-out) .15s both}
+@keyframes m-step{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* gallery parallax */
+.gal .frame img{transform:translate3d(0,var(--m-py,0px),0) scale(1.06);will-change:transform}
+
+/* active nav pill morphs between pages */
+nav.main a[aria-current]{view-transition-name:m-nav}
+::view-transition-group(m-nav){animation-duration:.34s;animation-timing-function:var(--m-ease-out)}
+::view-transition-old(m-nav){animation-duration:.34s}
+::view-transition-new(m-nav){animation-duration:.34s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .m-rise{opacity:1!important;transform:none!important;transition:none!important}
+  .faq details[open] .ans,.menu[open] .drop,
+  .step-panel.is-active .art,.step-panel.is-active h3,.step-panel.is-active p,.step-panel.is-active .cta{animation:none!important}
+  .gal .frame img{transform:none}
+}
