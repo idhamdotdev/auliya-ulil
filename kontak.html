@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kontak &amp; Lokasi &mdash; Praktik Psikolog Auliya Ulil</title>
+<meta name="description" content="Reservasi lewat WhatsApp, alamat dan jam praktik di Salatiga, serta catatan krisis.">
+<link rel="icon" href="img/mark.webp">
+<link rel="preload" href="assets/fonts/isans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";src:url("assets/fonts/isans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("assets/fonts/isans-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/instrument.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#ffffff;
+  --wash:#f6f7f4;
+  --ink:#101613;
+  --ink-2:#4d5652;
+  --ink-3:#68706b;
+  --forest:#12382a;
+  --forest-deep:#0c2419;
+  --line:rgba(16,22,19,.13);
+  --line-soft:rgba(16,22,19,.08);
+  --paper:#f3f0e6;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.032em;line-height:1.02}
+p{margin:0}
+::selection{background:var(--forest);color:#fff}
+
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,56px)}
+.eyebrow{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.eyebrow.center{text-align:center}
+h1{font-size:clamp(38px,5.4vw,80px);line-height:.98}
+h2{font-size:clamp(28px,3.4vw,48px);line-height:1.05}
+h3{font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.lede{font-size:15px;line-height:1.6;color:var(--ink-2);max-width:46ch}
+.small{font-size:13px;line-height:1.55;color:var(--ink-2)}
+.fine{font-size:12px;line-height:1.6;color:var(--ink-3);max-width:62ch}
+
+/* ---------- notice + header ---------- */
+.concept{border-bottom:1px solid var(--line-soft);font-size:11px;color:var(--ink-3);letter-spacing:.01em}
+.concept .wrap{display:flex;gap:10px;align-items:baseline;justify-content:center;padding-block:9px;flex-wrap:wrap}
+.concept b{font-weight:500;color:var(--ink-2)}
+
+.mast{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.mast .row{display:flex;align-items:center;gap:20px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.brand img{width:21px;height:auto;display:block}
+.brand b{font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+nav.main{display:none;gap:2px;margin-inline:auto}
+nav.main a{font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:7px 13px;border-radius:999px;transition:background .2s var(--ease),color .2s var(--ease)}
+nav.main a:hover{background:var(--wash);color:var(--ink)}
+nav.main a[aria-current]{background:var(--ink);color:#fff}
+.mast .right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#f6f4ea;text-decoration:none;font-size:12.5px;padding:9px 15px;border-radius:999px;border:1px solid var(--forest);transition:background .2s var(--ease),color .2s var(--ease)}
+.pill:hover{background:var(--forest-deep)}
+.pill.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.pill.ghost:hover{background:var(--wash)}
+.pill .ar{font-size:13px;line-height:1;transform:translateY(-1px)}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--ink-2)}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:var(--wash)}
+.menu .drop{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:2px;min-width:190px;box-shadow:0 18px 40px rgba(16,22,19,.10)}
+.menu .drop a{font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:8px 10px;border-radius:6px}
+.menu .drop a:hover{background:var(--wash);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(32px,4.4vw,56px) clamp(18px,2.4vw,28px)}
+.hero-grid{display:grid;gap:clamp(28px,3.6vw,48px);grid-template-columns:1fr}
+.hero-copy{display:grid;gap:clamp(16px,2vw,24px);align-content:start}
+.hero-copy h1{max-width:15ch}
+.hero-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.hero-meta span{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tlink{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .2s var(--ease),gap .2s var(--ease)}
+.tlink:hover{border-color:var(--ink);gap:11px}
+.tlink .ar{font-size:12px}
+
+.hero-card{background:var(--forest);color:#f2efe4;border-radius:8px;padding:clamp(22px,2.4vw,34px);display:grid;gap:clamp(24px,3vw,44px);align-content:space-between;min-height:clamp(360px,42vw,520px)}
+.hero-card .hc-top{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.hero-card .hc-top img{width:26px;height:auto;filter:brightness(0) invert(1);opacity:.92}
+.hero-card .hc-top .eyebrow{color:rgba(242,239,228,.62)}
+.wm{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(64px,9.5vw,168px);line-height:.84;letter-spacing:.045em;margin:0;color:#fff;overflow:clip}
+.wm span{display:block}
+.hero-card .hc-bot{display:block}
+.hero-card .cap{font-size:11.5px;line-height:1.6;color:rgba(242,239,228,.74);max-width:34ch}
+.hero-card .cap b{display:block;color:#f2efe4;font-weight:500;margin-bottom:2px}
+
+/* facts */
+.facts{border-top:1px solid var(--line);margin-top:clamp(22px,2.8vw,34px)}
+.facts + .sec{padding-top:clamp(44px,5.6vw,80px)}
+.facts dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:0}
+.facts div{padding:16px 0 18px;border-bottom:1px solid var(--line-soft)}
+.facts dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.facts dd{margin:0;font-size:13.5px;color:var(--ink)}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(56px,7vw,104px)}
+.sec.tight{padding-block:clamp(40px,5vw,72px)}
+.band{background:var(--wash)}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,3.4vw,46px)}
+.head.center{justify-items:center;text-align:center}
+.head.center .lede{text-align:center}
+.head h2{max-width:24ch}
+.head.split{grid-template-columns:1fr;align-items:end}
+
+/* services */
+.svc-grid{display:grid;gap:clamp(18px,2vw,26px);grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+.svc{display:grid;gap:12px;align-content:start}
+.plate{height:clamp(62px,6.8vw,86px);display:flex;align-items:flex-end;color:var(--forest);margin-bottom:16px}
+.plate svg{width:auto;height:100%;display:block}
+.plate.photo img{width:auto;height:100%;object-fit:contain;display:block}
+.svc h3{font-size:16.5px}
+.svc p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+.svc .meta{font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.svc .tlink{font-size:12px;justify-self:start}
+.after{margin-top:clamp(22px,2.6vw,32px);display:grid;gap:14px}
+.after.center{justify-items:center;text-align:center}
+
+/* steps */
+.steps{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:1fr}
+.step-left{display:grid;gap:0;align-content:start}
+.step-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step-list li{border-bottom:1px solid var(--line)}
+.step-btn{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;width:100%;background:none;border:0;padding:16px 0;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink-3);transition:color .2s var(--ease)}
+.step-btn .n{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--ink-3)}
+.step-btn .t{font-size:15px;letter-spacing:-.01em}
+.step-btn .chev{font-size:12px;color:var(--ink-3);transition:transform .3s var(--ease)}
+.step-btn:hover{color:var(--ink)}
+.step-btn[aria-selected=true]{color:var(--ink)}
+.step-btn[aria-selected=true] .n{color:var(--forest)}
+.step-btn[aria-selected=true] .chev{transform:rotate(180deg)}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
+.step-body > div{overflow:hidden}
+.step-body p{font-size:13px;color:var(--ink-2);padding:0 0 18px 40px;max-width:44ch}
+li[data-open=true] .step-body{grid-template-rows:1fr}
+.step-foot{font-size:11.5px;color:var(--ink-3);padding-top:16px;max-width:44ch}
+
+.step-panels{position:relative;display:grid}
+.step-panel{grid-area:1/1;display:grid;gap:16px;opacity:0;visibility:hidden;transition:opacity .42s var(--ease),visibility .42s var(--ease);align-content:start}
+.step-panel.is-active{opacity:1;visibility:visible}
+.step-panel .art{aspect-ratio:2/1;background:var(--wash);border:1px solid var(--line-soft);border-radius:4px;display:grid;place-items:center;padding:7%;color:var(--forest);overflow:hidden}
+.step-panel .art svg{width:100%;height:100%}
+.step-panel .art.photo{padding:0}
+.step-panel .art img{width:100%;height:100%;object-fit:contain;display:block}
+.step-panel h3{font-size:19px;letter-spacing:-.02em}
+.step-panel p{font-size:13.5px;color:var(--ink-2);max-width:46ch}
+.step-panel .cta{justify-self:start;margin-top:4px}
+
+/* dark profile */
+.dark{background:var(--forest);color:var(--paper);padding-block:clamp(56px,7vw,104px)}
+.dark .eyebrow{color:rgba(243,240,230,.6)}
+.dark h2{color:#fff;max-width:22ch}
+.dark .lede,.dark .small{color:rgba(243,240,230,.74)}
+.dark-head{display:grid;gap:18px;margin-bottom:clamp(28px,3.4vw,46px)}
+.dark-head h2{max-width:20ch}
+.prof{display:grid;gap:clamp(26px,3.4vw,44px);grid-template-columns:1fr;align-items:start}
+.prof > dl{margin-top:0}
+.prof-card{display:grid;gap:12px;margin:0;max-width:200px}
+.prof-card .frame{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#1b4334}
+.prof-card img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.prof-card .chip{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.prof-card figcaption{font-size:11.5px;line-height:1.5;color:rgba(243,240,230,.66)}
+.prof-card figcaption b{display:block;color:#fff;font-weight:500;font-size:13px;letter-spacing:-.01em}
+.prof dl{margin:0;border-top:1px solid rgba(243,240,230,.18)}
+.prof dl > div{display:grid;grid-template-columns:1fr;gap:3px;padding:13px 0;border-bottom:1px solid rgba(243,240,230,.14)}
+.prof dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,230,.55)}
+.prof dd{margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,240,230,.94)}
+.prof dd.pending{font-style:italic;color:rgba(243,240,230,.7)}
+.dark .tlink{color:var(--paper);border-color:rgba(243,240,230,.4)}
+.dark .tlink:hover{border-color:#fff}
+
+/* gallery */
+.gal{display:grid;gap:clamp(18px,2.6vw,34px);grid-template-columns:1fr;align-items:start;max-width:760px}
+.frame{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--wash);border:1px solid var(--line-soft)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.frame.wide{aspect-ratio:4/3}
+.gal-text{display:grid;gap:14px;align-content:start;max-width:42ch}
+.gal-text p{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.gal-note{font-size:12px;line-height:1.6;color:var(--ink-3);max-width:52ch}
+
+/* materi strip */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0;padding:0;list-style:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--line-soft);border-radius:3px}
+
+/* faq */
+.faq-grid{display:grid;gap:clamp(24px,3.4vw,56px);grid-template-columns:1fr}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:16px 0;font-size:14.5px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .sign{font-size:15px;color:var(--ink-3);transition:transform .25s var(--ease)}
+.faq details[open] summary .sign{transform:rotate(45deg)}
+.faq .ans{font-size:13px;line-height:1.6;color:var(--ink-2);padding:0 0 18px;max-width:58ch}
+
+/* closing */
+.closing{padding-block:clamp(56px,7vw,104px);text-align:center}
+.closing h2{max-width:22ch;margin-inline:auto;font-size:clamp(30px,4.2vw,58px)}
+.closing .lede{margin:18px auto 0;text-align:center}
+.closing-card{max-width:720px;margin:clamp(28px,3.6vw,44px) auto 0;border:1px solid var(--line-soft);border-radius:6px;background:var(--wash);overflow:hidden;display:grid;justify-items:center;gap:clamp(26px,3.4vw,38px);padding:clamp(34px,4.6vw,56px) 24px}
+.closing-card .art{color:var(--forest);width:min(330px,62%)}
+.closing-card .art svg{width:100%;height:auto;display:block}
+.closing-meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--ink-3)}
+.closing-meta a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;color:var(--ink-2)}
+
+/* ---------- page head (inner pages) ---------- */
+.page-head{padding-block:clamp(34px,4.4vw,64px) clamp(18px,2.4vw,30px)}
+.page-head h1{font-size:clamp(32px,4.4vw,62px);max-width:20ch}
+.page-head .lede{margin-top:16px}
+.crumb{display:inline-block;font-size:11.5px;color:var(--ink-3);text-decoration:none;margin-bottom:18px;letter-spacing:.02em}
+.crumb:hover{color:var(--ink)}
+
+/* price list rows */
+.plist{border-top:1px solid var(--line)}
+.plist .row{display:grid;gap:8px;padding:clamp(18px,2.2vw,26px) 0;border-bottom:1px solid var(--line);grid-template-columns:1fr}
+.plist h3{font-size:16px}
+.plist p{font-size:13px;color:var(--ink-2);max-width:62ch}
+.plist .kv{display:grid;gap:3px;align-content:start;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.plist .kv b{color:var(--ink-2);font-weight:500}
+.plist .tlink{font-size:12px;justify-self:start;margin-top:2px}
+
+/* contact */
+.contact{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:1fr}
+.contact h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:12px}
+.cblock{border-top:1px solid var(--line);padding-top:18px}
+.cblock dl{margin:18px 0 0}
+.cblock dl > div{display:grid;gap:3px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.cblock dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.cblock dd{margin:0;font-size:13.5px;line-height:1.5}
+.cblock dd a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding-top:clamp(34px,4vw,56px);margin-top:clamp(30px,4vw,60px)}
+.fcols{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px)}
+.fcol h4{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:12px}
+.fcol a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:4px 0;transition:color .2s var(--ease)}
+.fcol a:hover{color:var(--ink)}
+.fcopy{margin-top:clamp(26px,3.4vw,42px);font-size:11.5px;line-height:1.65;color:var(--ink-3);max-width:78ch}
+.fmark{overflow:hidden;margin-top:clamp(14px,2vw,24px);padding-inline:clamp(12px,2vw,24px)}
+.fmark span{display:block;font-family:var(--serif);text-transform:uppercase;font-size:clamp(56px,15.4vw,232px);line-height:.74;letter-spacing:.02em;white-space:nowrap;text-align:center;transform:translateY(10%);color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (min-width:640px){
+  .facts dl{grid-template-columns:repeat(4,1fr)}
+  .facts div{padding:18px 0;border-bottom:0;border-right:1px solid var(--line-soft)}
+  .facts div:last-child{border-right:0}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:280px 1fr}
+  .fcols{grid-template-columns:repeat(4,1fr)}
+  .prof dl > div{grid-template-columns:200px 1fr;gap:16px}
+  .plist .row{grid-template-columns:1.35fr 1fr auto;align-items:start;gap:24px}
+  .plist .row h3{grid-column:1}
+  .plist .row p{grid-column:1}
+  .plist .row .kv{grid-column:2;grid-row:1;justify-content:flex-end}
+  .plist .row .tlink{grid-column:3;grid-row:1;justify-self:end;margin-top:2px}
+}
+@media (min-width:900px){
+  nav.main{display:flex}
+  .menu{display:none}
+  .hero-grid{grid-template-columns:1.02fr .98fr;align-items:stretch}
+  .head.split{grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,64px)}
+  .head.split .lede{justify-self:end;max-width:40ch}
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:1fr 1fr;align-items:start}
+  .prof{grid-template-columns:.4fr 1fr;gap:clamp(30px,4vw,64px)}
+  .dark-head{grid-template-columns:1.1fr .9fr;align-items:end}
+  .dark-head p{justify-self:end;max-width:38ch}
+  .gal{grid-template-columns:300px 1fr;max-width:820px}
+  .faq-grid{grid-template-columns:1fr 1.15fr;align-items:start}
+  .contact{grid-template-columns:1fr 1fr}
+  .plist .row{grid-template-columns:1.1fr 1fr auto}
+}
+@media (max-width:639px){
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .hero-card{min-height:0}
+  .hero-card .hc-bot{align-items:flex-start}
+  .hero-card .face{width:104px;height:104px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+
+.step-left .fine{margin-top:10px;max-width:44ch}
+@media (max-width:600px){.closing-meta .dot{display:none}.closing-meta{gap:6px 14px}}
+
+/* ---------- photographic background ---------- */
+/* The page sits on one photo (img/background.jpg). Sections lay a paper tint over
+   it so body copy keeps its contrast; the hero stays clear so the photo reads. */
+body{background:#f3f0e6}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#f3f0e6 url("img/background.jpg") center/cover no-repeat;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(243,240,230,.66);pointer-events:none}
+.concept{background:rgba(243,240,230,.5)}
+.mast{background:rgba(247,244,235,.9)}
+.hero{background:transparent}
+.sec{background:rgba(243,240,230,.60)}
+.band{background:rgba(243,240,230,.60)}
+.closing{background:rgba(243,240,230,.60)}
+.foot{background:rgba(243,240,230,.60)}
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js" defer></script>
+
+</head>
+<body>
+<div class="concept"><div class="wrap"><b>Konsep desain</b><span>Bukan situs resmi. Disiapkan idham.dev, Desember 2026.</span></div></div>
+<header class="mast"><div class="wrap row">
+<a class="brand" href="index.html"><img src="img/mark.webp" alt="" width="21" height="19"><b>Auliya Ulil</b></a>
+<nav class="main" aria-label="Halaman"><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="layanan.html">Layanan &amp; Biaya</a><a href="kontak.html" aria-current="page">Kontak</a></nav>
+<div class="right">
+<a class="pill" href="https://wa.me/6281215723997?text=Halo%20admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20praktik.">Reservasi<span class="ar">&#8599;</span></a>
+<details class="menu"><summary>Menu</summary><div class="drop"><nav class="" aria-label="Halaman"><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="layanan.html">Layanan &amp; Biaya</a><a href="kontak.html" aria-current="page">Kontak</a></nav></div></details>
+</div>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+<a class="crumb">&#8592; Beranda</a>
+<p class="eyebrow">Kontak</p>
+<h1 style="margin-top:14px">Kontak dan lokasi.</h1>
+<p class="lede">Reservasi dan pertanyaan dijawab lewat WhatsApp. Untuk sesi tatap muka, alamat dan jam praktik ada di sebelah.</p>
+</div></section>
+
+<section class="sec tight">
+<div class="wrap contact">
+<div class="cblock">
+<h2>Mulai lewat WhatsApp.</h2>
+<p class="small">Kirim pesan berisi nama, layanan yang diminati, dan waktu yang diinginkan. Admin praktik akan mengonfirmasi jadwal.</p>
+<p style="margin-top:18px"><a class="pill" href="https://wa.me/6281215723997?text=Halo%20admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20praktik.">WhatsApp admin<span class="ar">&#8599;</span></a></p>
+<dl>
+<div><dt>WhatsApp / telepon</dt><dd><a href="tel:+6281215723997">0812-1572-3997</a><br><span class="fine">Nomor yang sudah dipublikasikan di Instagram dan TikTok praktik.</span></dd></div>
+<div><dt>Email resmi</dt><dd>Menunggu data resmi</dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/praktikpsikologauliyaulil/" target="_blank" rel="noopener">@praktikpsikologauliyaulil</a></dd></div>
+<div><dt>Media lain</dt><dd><a href="https://www.threads.com/@praktikpsikologauliyaulil" target="_blank" rel="noopener">Threads</a> &middot; <a href="https://www.tiktok.com/@praktikauliyaulil" target="_blank" rel="noopener">TikTok</a> &middot; <a href="https://lynk.id/auliyaulil" target="_blank" rel="noopener">Toko digital</a></dd></div>
+</dl>
+</div>
+<div class="cblock">
+<h2>Praktik di Salatiga.</h2>
+<p class="small">Sesi tatap muka berjalan di Salatiga dan sekitarnya. Titik pastinya menunggu konfirmasi praktik.</p>
+<dl>
+<div><dt>Alamat praktik</dt><dd>Menunggu konfirmasi. Di publik beredar dua versi alamat (Sraten, Tuntang dan Kalisari Satu); satu versi dicantumkan setelah praktik mengonfirmasi yang benar.</dd></div>
+<div><dt>Senin &ndash; Jumat</dt><dd>Menunggu konfirmasi</dd></div>
+<div><dt>Sabtu</dt><dd>Menunggu konfirmasi</dd></div>
+<div><dt>Minggu</dt><dd>Menunggu konfirmasi</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="sec tight">
+<div class="wrap">
+<div class="head split"><div><p class="eyebrow">Krisis</p><h2 style="margin-top:12px">Kalau sedang dalam krisis.</h2></div><p class="lede">Praktik ini bukan layanan gawat darurat. Jika kamu atau orang di sekitarmu dalam bahaya, hubungi 119 atau rumah sakit terdekat.</p></div>
+</div>
+</section>
+
+<section class="closing">
+<div class="wrap">
+<p class="eyebrow center">Mulai</p>
+<h2 style="margin-top:14px">Siap mulai dari percakapan singkat?</h2>
+<p class="lede">Ceritakan yang sedang kamu hadapi. Admin membantu memilih layanan dan jadwal, lalu psikolog yang mendampingi sesinya.</p>
+<div class="closing-card">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 260 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 138V22h96v116"/><path d="M18 74h96M66 22v116"/><path d="M126 138v-46c0-6 4-9 9-9h44c5 0 9 3 9 9v46"/><path d="M126 106h62"/><path d="M132 138v-12h50v12"/><path d="M150 92h24"/><path d="M196 138h50"/><path d="M204 130c0-16 8-26 17-26s17 10 17 26"/><path d="M212 138v-6M230 138v-6"/></svg></div>
+<a class="pill" data-hold="1" data-hold-hint="Tahan 1,2 detik" data-hold-done="Membuka WhatsApp" href="https://wa.me/6281215723997?text=Halo%20admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20praktik."><span class="m-hold-label">WhatsApp admin</span><span class="ar">&#8599;</span></a>
+</div>
+<div class="closing-meta"><span>Salatiga, Jawa Tengah</span><span class="dot">&middot;</span><span>Alamat dan jam praktik menunggu konfirmasi</span><span class="dot">&middot;</span><a href="kontak.html">Halaman kontak</a></div>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="fcols">
+<div class="fcol"><h4>Praktik</h4><a href="profil.html">Profil psikolog</a><a href="layanan.html">Layanan &amp; biaya</a><a href="kontak.html">Alamat &amp; jam</a><a href="index.html#faq">Pertanyaan umum</a></div>
+<div class="fcol"><h4>Layanan</h4><a href="layanan.html">Konseling individu</a><a href="layanan.html">Konseling pranikah</a><a href="layanan.html">Psikotes &amp; asesmen</a><a href="layanan.html">Seminar &amp; workshop</a></div>
+<div class="fcol"><h4>Media</h4><a href="https://www.instagram.com/praktikpsikologauliyaulil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@praktikpsikologauliyaulil" target="_blank" rel="noopener">Threads</a><a href="https://www.tiktok.com/@praktikauliyaulil" target="_blank" rel="noopener">TikTok</a><a href="https://lynk.id/auliyaulil" target="_blank" rel="noopener">Toko digital</a></div>
+<div class="fcol"><h4>Kontak</h4><a href="https://wa.me/6281215723997?text=Halo%20admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20praktik.">WhatsApp admin</a><a href="tel:+6281215723997">0812-1572-3997</a><a href="kontak.html">Salatiga, Jawa Tengah</a></div>
+</div>
+<p class="fcopy">Konsep desain oleh idham.dev, Desember 2026. Halaman ini bukan situs resmi Praktik Psikolog Auliya Ulil, tidak diindeks mesin pencari, dan seluruh isi layanan, tarif, serta kontak masih menunggu data resmi dari praktik. Tombol WhatsApp memakai nomor yang sudah dipublikasikan di akun Instagram dan TikTok praktik.</p>
+</div>
+<div class="fmark" aria-hidden="true"><span>Auliya Ulil</span></div>
+</footer>
+<script>(function(){
+var roots=document.querySelectorAll('[data-steps]');
+for(var k=0;k<roots.length;k++){(function(root){
+var btns=root.querySelectorAll('[role=tab]'),panels=root.querySelectorAll('.step-panel'),items=root.querySelectorAll('.step-list li');
+function sel(n){
+ for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-selected',i===n?'true':'false');btns[i].tabIndex=i===n?0:-1;}
+ for(var i=0;i<items.length;i++){items[i].setAttribute('data-open',i===n?'true':'false');}
+ for(var i=0;i<panels.length;i++){panels[i].classList.toggle('is-active',i===n);panels[i].setAttribute('aria-hidden',i===n?'false':'true');}
+}
+for(var i=0;i<btns.length;i++){(function(b,i){
+b.addEventListener('click',function(){sel(i);});
+b.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:((e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0);if(!d)return;e.preventDefault();var n=(i+d+btns.length)%btns.length;btns[n].focus();sel(n);});
+})(btns[i],i);}
+sel(0);
+})(roots[k]);}
+})();</script>
+</body>
+</html>
